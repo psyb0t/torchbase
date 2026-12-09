@@ -52,6 +52,23 @@
       "cuda_version": "none"
     },
     {
+      "id": "py3.12-torch2.14-cpu-ubuntu24.04",
+      "tag_prefix": "py3.12-torch2.14-",
+      "tag_suffix": "-cpu-ubuntu24.04",
+      "local_tag": "local-py312-cpu-ubuntu24.04",
+      "platforms": "linux/amd64",
+      "python_version": "3.12",
+      "python_builder_image": "python:3.12-slim-bookworm@sha256:d193c6f51a7dbd10395d6328de3a7edb0516fb0608ca138036576f574c3e07d2",
+      "runtime_image": "ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "runtime_apt_packages": ["ca-certificates", "libgomp1", "python3.12"],
+      "runtime_python": "/usr/bin/python3.12",
+      "requirements_input": "requirements-cpu.in",
+      "requirements_lock": "requirements-cpu.txt",
+      "torch_backend": "cpu",
+      "torch_version": "2.14.0+cpu",
+      "cuda_version": "none"
+    },
+    {
       "id": "py3.12-torch2.14-cu126",
       "tag_prefix": "py3.12-torch2.14-",
       "tag_suffix": "-cu126",

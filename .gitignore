@@ -1,6 +1,7 @@
 # Codex / agent scratch — never commit
-AGENTS.md
+CLAUDE.local.md
 CODEX.local.md
+*.local.json
 .research_files/
 .agent_notes/
 .agent_knowledge/
@@ -41,3 +42,4 @@ git-update.sh
 git-update.sh.debot
 __pycache__/
 *.pyc
+.telemetry/

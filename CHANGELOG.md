@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [SemVer](https://semver.org/).
 
+## v0.1.4
+
+- Add an Ubuntu 24.04 CPU image with Python 3.12 and PyTorch 2.14.0.
+
 ## v0.1.3
 
 v0.1.2 was tagged but never released: its checks could not build the development image, so no images were promoted. This release carries its pipeline change.

@@ -11,13 +11,14 @@ Torchbase publishes strict Python, Torch, and CUDA tuples. Pick the exact tuple 
 
 ## Use it
 
-Published tags include the Torchbase release version. Replace `<release>` with `0.1.3`, for example `psyb0t/torchbase:py3.12-torch2.5.1-v0.1.3-cu124`.
+Published tags include the Torchbase release version. Replace `<release>` with `0.1.4`, for example `psyb0t/torchbase:py3.12-torch2.14-v0.1.4-cpu-ubuntu24.04`.
 
 | Image | Python | PyTorch | CUDA |
 | --- | --- | --- | --- |
 | `psyb0t/torchbase:py3.12-torch2.5.1-v<release>-cpu` | 3.12 | `2.5.1+cpu` | None |
 | `psyb0t/torchbase:py3.12-torch2.5.1-v<release>-cu124` | 3.12 | `2.5.1+cu124` | 12.4 |
 | `psyb0t/torchbase:py3.12-torch2.14-v<release>-cpu` | 3.12 | `2.14.0+cpu` | None |
+| `psyb0t/torchbase:py3.12-torch2.14-v<release>-cpu-ubuntu24.04` | 3.12 | `2.14.0+cpu` | None |
 | `psyb0t/torchbase:py3.12-torch2.14-v<release>-cu126` | 3.12 | `2.14.0+cu126` | 12.6 |
 | `psyb0t/torchbase:py3.12-torch2.14-v<release>-cu130` | 3.12 | `2.14.0+cu130` | 13.0 |
 | `psyb0t/torchbase:py3.13-torch2.14-v<release>-cpu` | 3.13 | `2.14.0+cpu` | None |
@@ -25,6 +26,8 @@ Published tags include the Torchbase release version. Replace `<release>` with `
 | `psyb0t/torchbase:py3.13-torch2.14-v<release>-cu130` | 3.13 | `2.14.0+cu130` | 13.0 |
 
 All images put Torch in `/opt/torch-venv`, set `VIRTUAL_ENV` and `PATH`, and run as UID and GID `1000`.
+
+Use the `cpu-ubuntu24.04` variant alongside the Python 3.12 `cu126` image when both service builds need Ubuntu 24.04 packages. The plain Python 3.12 `cpu` image uses Debian Bookworm.
 
 ```dockerfile
 FROM psyb0t/torchbase:py3.12-torch2.14-v<release>-cu126
@@ -46,7 +49,7 @@ CUDA 12.6 and CUDA 13.0 images need NVIDIA Container Toolkit at runtime. CUDA 12
 
 ## Tuple matrix
 
-`tuples.json` is the source of truth. Every entry names an exact builder image, runtime image, Python version, Torch backend, lock files, image tag shape, CPU or CUDA platform, and any runtime packages the CUDA base needs.
+`tuples.json` is the source of truth. Every entry names an exact builder image, runtime image, Python version, Torch backend, lock files, image tag shape, platform, and any extra runtime packages.
 
 One generic Dockerfile and one GitHub Actions matrix build every entry. Adding Python, CUDA, or Torch releases means adding one tested tuple and its hash-locked requirements files. It does not mean copying a Dockerfile, a Make target, or a workflow job.
 
@@ -84,7 +87,7 @@ make build-test-cuda-gpu TUPLE=py3.12-torch2.5.1-cu124
 
 ## Add a tuple
 
-Add a hash-locked `.in` and `.txt` dependency pair, then add one object to `tuples.json`. Give it a new tag shape. Existing tuples never move in place.
+Add one object to `tuples.json` with a new tag shape. Reuse an existing `.in` and hash-locked `.txt` pair when Python, Torch, and the wheel backend match. Existing tuples never move in place.
 
 Run the targeted lock and image tests before releasing it:
 

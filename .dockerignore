@@ -11,7 +11,10 @@
 .agent_notes/
 .agent_knowledge/
 AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
 CODEX.local.md
+*.local.json
 PLAN.md
 implplan.md
 NOTES.md
@@ -31,3 +34,4 @@ git-update.sh
 *.log
 .vscode/
 .idea/
+.telemetry/
